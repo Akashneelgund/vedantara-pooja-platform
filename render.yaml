@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: vedantara-pooja-platform
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build && npm --prefix server install
+    startCommand: npm --prefix server start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_MODE
+        value: embedded
+      - key: DATABASE_SSL
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: SEED_ADMIN_EMAIL
+        value: admin@vedantara.in
+      - key: SEED_ADMIN_PASSWORD
+        sync: false

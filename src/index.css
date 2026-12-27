@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f3ece0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c7b8a0;
+    border-radius: 999px;
+  }
+}
+
+.lux-theme {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: #faf6ef;
+  color: #241a17;
+}
+
+.mod-theme {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #ffffff;
+  color: #111827;
+}
+
+/* Subtle luxury hairline ornament */
+.lux-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.lux-divider::before,
+.lux-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a76a, transparent);
+}
+
+/* Subtle jali-inspired architectural micro-pattern */
+.lux-jali-bg {
+  background-image: radial-gradient(rgba(181, 141, 79, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Subtle modern tech dot-grid */
+.mod-grid-bg {
+  background-image: radial-gradient(rgba(17, 24, 39, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
