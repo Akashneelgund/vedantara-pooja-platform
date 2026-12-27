@@ -1,10 +1,16 @@
+databases:
+  - name: vedantara-db
+    databaseName: vedantara
+    user: vedantara
+    plan: free
+
 services:
   - type: web
     name: vedantara-pooja-platform
     runtime: node
     plan: free
     buildCommand: npm install --include=dev && npm run build && npm --prefix server install --omit=dev
-    startCommand: npm --prefix server start
+    startCommand: node server/src/index.js
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
@@ -13,9 +19,11 @@ services:
       - key: NODE_ENV
         value: production
       - key: DB_MODE
-        value: embedded
-      - key: DATABASE_SSL
-        value: "false"
+        value: external
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vedantara-db
+          property: connectionString
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_EXPIRES_IN

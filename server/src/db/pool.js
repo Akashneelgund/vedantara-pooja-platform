@@ -2,7 +2,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs/promises';
 import pg from 'pg';
-import { PGlite } from '@electric-sql/pglite';
 import { env } from '../config/env.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -12,8 +11,12 @@ let pgPool = null;
 let pglite = null;
 let readyPromise = null;
 
+const isExternal = () => env.dbMode === 'external' && Boolean(env.databaseUrl);
+
 async function ensureEmbedded() {
   if (!pglite) {
+    // Dynamic import so external PostgreSQL deployments never load PGlite WASM into RAM
+    const { PGlite } = await import('@electric-sql/pglite');
     await fs.mkdir(PGDATA_DIR, { recursive: true });
     pglite = new PGlite(PGDATA_DIR);
     await pglite.waitReady;
@@ -24,19 +27,22 @@ async function ensureEmbedded() {
 function ensureExternal() {
   if (!pgPool) {
     const { Pool } = pg;
+    const needsSsl =
+      env.databaseSsl ||
+      /neon\.tech|supabase\.co|render\.com|amazonaws\.com/i.test(env.databaseUrl);
     pgPool = new Pool({
       connectionString: env.databaseUrl,
-      ssl: env.databaseSsl ? { rejectUnauthorized: false } : false,
-      max: 15,
+      ssl: needsSsl ? { rejectUnauthorized: false } : false,
+      max: 8,
       idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 4000,
+      connectionTimeoutMillis: 8000,
     });
   }
   return pgPool;
 }
 
 export async function query(text, params = []) {
-  if (env.dbMode === 'external' && env.databaseUrl) {
+  if (isExternal()) {
     return ensureExternal().query(text, params);
   }
   const db = await ensureEmbedded();
@@ -44,7 +50,7 @@ export async function query(text, params = []) {
 }
 
 export async function exec(sql) {
-  if (env.dbMode === 'external' && env.databaseUrl) {
+  if (isExternal()) {
     return ensureExternal().query(sql);
   }
   const db = await ensureEmbedded();
@@ -56,8 +62,8 @@ export async function checkDatabaseHealth() {
     await query('SELECT 1 AS ok');
     return {
       connected: true,
-      mode: env.dbMode === 'external' && env.databaseUrl ? 'external-postgresql' : 'embedded-postgresql (PGlite)',
-      dataDir: env.dbMode === 'external' && env.databaseUrl ? undefined : PGDATA_DIR,
+      mode: isExternal() ? 'external-postgresql' : 'embedded-postgresql (PGlite)',
+      dataDir: isExternal() ? undefined : PGDATA_DIR,
     };
   } catch (err) {
     return { connected: false, mode: env.dbMode, error: err.message };
