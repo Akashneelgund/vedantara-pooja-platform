@@ -45,24 +45,24 @@ export function LuxuryContact() {
               <div className="flex gap-4">
                 <Phone className="h-5 w-5 text-lux-gold shrink-0" />
                 <div>
-                  <p className="text-xs uppercase tracking-[0.16em] text-lux-gold">Telephone</p>
-                  <p className="mt-1 text-base font-medium text-lux-maroon">+91 90800 05005</p>
+                  <p className="text-xs uppercase tracking-[0.16em] text-lux-gold">Telephone (Demo)</p>
+                  <p className="mt-1 text-base font-medium text-lux-maroon">+91 00000 00000</p>
                   <p className="text-xs text-lux-muted">7:00 AM – 9:00 PM IST, Daily</p>
                 </div>
               </div>
               <div className="flex gap-4 border-t border-lux-border pt-5">
                 <Mail className="h-5 w-5 text-lux-gold shrink-0" />
                 <div>
-                  <p className="text-xs uppercase tracking-[0.16em] text-lux-gold">Email</p>
-                  <p className="mt-1 text-base text-lux-ink">concierge@vedantara.in</p>
+                  <p className="text-xs uppercase tracking-[0.16em] text-lux-gold">Email (Demo)</p>
+                  <p className="mt-1 text-base text-lux-ink">demo@vedantara.example</p>
                 </div>
               </div>
               <div className="flex gap-4 border-t border-lux-border pt-5">
                 <MessageCircle className="h-5 w-5 text-lux-gold shrink-0" />
                 <div>
-                  <p className="text-xs uppercase tracking-[0.16em] text-lux-gold">WhatsApp Concierge</p>
+                  <p className="text-xs uppercase tracking-[0.16em] text-lux-gold">WhatsApp Concierge (Demo)</p>
                   <a
-                    href="https://wa.me/919080005005"
+                    href="https://wa.me/910000000000"
                     target="_blank"
                     rel="noreferrer"
                     className="mt-1 inline-block text-sm font-medium text-lux-maroon underline underline-offset-4"
@@ -74,9 +74,9 @@ export function LuxuryContact() {
               <div className="flex gap-4 border-t border-lux-border pt-5">
                 <MapPin className="h-5 w-5 text-lux-gold shrink-0" />
                 <div>
-                  <p className="text-xs uppercase tracking-[0.16em] text-lux-gold">Registered Office</p>
+                  <p className="text-xs uppercase tracking-[0.16em] text-lux-gold">Registered Office (Demo)</p>
                   <p className="mt-1 text-sm text-lux-muted">
-                    #412, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038
+                    123 Heritage Plaza, Demo Road, Bengaluru, Karnataka 000000
                   </p>
                 </div>
               </div>

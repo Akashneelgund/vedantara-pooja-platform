@@ -27,9 +27,9 @@ export function LuxuryLayout() {
             Authentic Vedic Purohits Across 13 Indian Cities & Live Global E-Pooja
           </span>
           <div className="hidden items-center gap-6 whitespace-nowrap shrink-0 lg:flex">
-            <a href="tel:+919080005005" className="inline-flex items-center gap-1.5 hover:text-lux-gold-light transition">
+            <a href="tel:+910000000000" className="inline-flex items-center gap-1.5 hover:text-lux-gold-light transition">
               <Phone className="h-3 w-3 text-lux-gold" />
-              +91 90800 05005
+              +91 00000 00000
             </a>
             {user?.role === 'admin' && (
               <Link to="/admin" className="inline-flex items-center gap-1.5 text-lux-gold-light hover:text-white transition">
@@ -164,11 +164,11 @@ export function LuxuryLayout() {
                 historic temple rites, and live global E-Pooja experiences.
               </p>
               <div className="mt-6 space-y-2.5 text-sm text-lux-gold-pale/85">
-                <p className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-lux-gold" /> +91 90800 05005</p>
-                <p className="flex items-center gap-2.5"><Mail className="h-4 w-4 text-lux-gold" /> concierge@vedantara.in</p>
+                <p className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-lux-gold" /> +91 00000 00000 (Demo)</p>
+                <p className="flex items-center gap-2.5"><Mail className="h-4 w-4 text-lux-gold" /> demo@vedantara.example</p>
                 <p className="flex items-start gap-2.5">
                   <MapPin className="h-4 w-4 text-lux-gold mt-0.5 shrink-0" />
-                  Indiranagar 100 Feet Road, Bengaluru, Karnataka 560038
+                  123 Heritage Plaza, Demo Road, Bengaluru 000000 (Demo)
                 </p>
               </div>
             </div>

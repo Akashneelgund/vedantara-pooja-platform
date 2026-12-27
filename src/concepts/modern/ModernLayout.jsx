@@ -171,8 +171,8 @@ export function ModernLayout() {
                 India’s modern spiritual services marketplace — instant Pandit booking, pure doorstep Samagri, historic temple rituals, and live global E-Pooja.
               </p>
               <div className="mt-5 space-y-2 text-sm text-neutral-300">
-                <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-orange-400" /> +91 90800 05005</p>
-                <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-orange-400" /> hello@vedantara.in</p>
+                <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-orange-400" /> +91 00000 00000 (Demo)</p>
+                <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-orange-400" /> demo@vedantara.example</p>
                 <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-orange-400" /> Bengaluru · 13 Cities Nationwide</p>
               </div>
             </div>

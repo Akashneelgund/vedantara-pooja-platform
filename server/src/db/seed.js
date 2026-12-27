@@ -116,7 +116,7 @@ export async function runSeed() {
   const passwordHash = await bcrypt.hash(env.seedAdminPassword, 12);
   const adminUser = await query(
     `INSERT INTO users (email, password_hash, role, full_name, phone)
-     VALUES ($1, $2, 'admin', 'Vedantara Chief Administrator', '+91 90800 05005')
+     VALUES ($1, $2, 'admin', 'Vedantara Chief Administrator', '+91 00000 00000')
      ON CONFLICT (email) DO UPDATE SET role = 'admin'
      RETURNING id`,
     [env.seedAdminEmail, passwordHash]

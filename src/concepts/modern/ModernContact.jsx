@@ -13,12 +13,12 @@ export function ModernContact() {
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-5">
             <div className="rounded-3xl border border-mod-border bg-white p-7 space-y-4">
-              <p className="flex items-center gap-3 text-sm font-medium text-mod-charcoal"><Phone className="h-4 w-4 text-mod-saffron" /> +91 90800 05005</p>
-              <p className="flex items-center gap-3 text-sm font-medium text-mod-charcoal"><Mail className="h-4 w-4 text-mod-saffron" /> hello@vedantara.in</p>
-              <a href="https://wa.me/919080005005" target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm font-semibold text-emerald-700 hover:underline">
-                <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
+              <p className="flex items-center gap-3 text-sm font-medium text-mod-charcoal"><Phone className="h-4 w-4 text-mod-saffron" /> +91 00000 00000 (Demo)</p>
+              <p className="flex items-center gap-3 text-sm font-medium text-mod-charcoal"><Mail className="h-4 w-4 text-mod-saffron" /> demo@vedantara.example</p>
+              <a href="https://wa.me/910000000000" target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm font-semibold text-emerald-700 hover:underline">
+                <MessageCircle className="h-4 w-4" /> Chat on WhatsApp (Demo)
               </a>
-              <p className="flex items-start gap-3 text-sm text-mod-slate"><MapPin className="h-4 w-4 text-mod-saffron mt-0.5 shrink-0" /> #412, 100 Feet Road, Indiranagar, Bengaluru 560038</p>
+              <p className="flex items-start gap-3 text-sm text-mod-slate"><MapPin className="h-4 w-4 text-mod-saffron mt-0.5 shrink-0" /> 123 Heritage Plaza, Demo Road, Bengaluru 000000 (Demo)</p>
             </div>
             <div className="overflow-hidden rounded-3xl border border-mod-border bg-white">
               <iframe
